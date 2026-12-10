@@ -58,7 +58,7 @@ Updating to 4.0.0 removes `VERSION`; the project's existing tags carry on as bef
   * `make release` builds a wheel and an sdist into `dist/`.
 * A package version taken from the release tags by setuptools-scm, so there is nothing to bump.
 * A dev container with Python, uv and make.
-* The shared CI from [template-github-ci](https://github.com/karshosphere/template-github-ci): it runs the four make targets in the dev container, works out each release's version from the commit messages, and publishes a GitHub release on each merge to main.
+* The shared CI from [template-github-ci](https://github.com/karshosphere/template-github-ci): it runs the four make targets in the dev container, works out each release's version from the commit messages, and publishes a GitHub release on each merge to main. It comes with an `actionlint.yaml` that lets the workflow lint cleanly.
 * A `renovate.json` using the shared Renovate settings. The project owns it; updates never overwrite it.
 
 

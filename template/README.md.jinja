@@ -53,7 +53,9 @@ $ make format-dry-run   # list files that need formatting
 ## Release
 
 `make release` builds a wheel and an sdist into `dist/`. They install on any platform with Python 3.13.
-
+{% if binary_build %}
+It also builds a standalone binary with [Nuitka](https://nuitka.net), named `{{ project_slug }}-linux-x64` or `{{ project_slug }}-linux-arm64`, which runs without Python installed. Nuitka builds only for the machine it runs on, so the binary is for Linux on the dev container's architecture; CI builds the x64 one.
+{% endif %}
 The package version comes from the release tags through setuptools-scm, so there is nothing to bump. In CI it is the version being released; locally it is worked out from `git describe`, or `0.0.0` with no tags or no git.
 
 

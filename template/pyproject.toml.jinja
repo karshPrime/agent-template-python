@@ -44,7 +44,8 @@ cache-keys = [
 ]
 
 [dependency-groups]
-dev = [
+dev = [{% if binary_build %}
+    "nuitka[onefile]>=4.4",{% endif %}
     "pytest>=9.1.1",
     "ruff>=0.17.1",
 ]

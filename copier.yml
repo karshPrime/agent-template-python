@@ -50,6 +50,13 @@ lib_pack:
     - "SQL"       # SQLAlchemy
     - "WebServer" # fastAPI, uvicorn
 
+# also releases a standalone binary built with Nuitka, which runs without Python installed
+binary_build:
+  qmark: "\n >"
+  help: "Standalone Binary (Nuitka):"
+  type: bool
+  default: false
+
 
 #===============================================================================
 # Deaults

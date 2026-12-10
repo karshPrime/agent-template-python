@@ -11,6 +11,11 @@ RUN apt update && apt upgrade -y \
         bash \
         make \
         curl \
+{%- if binary_build %}
+        gcc \
+        libc6-dev \
+        patchelf \
+{%- endif %}
     && apt clean \
     && apt autoremove \
     && rm -rf /var/lib/apt/lists/*

@@ -21,6 +21,7 @@ Copier asks for:
   * Serial: pyserial.
   * SQL: SQLAlchemy.
   * WebServer: FastAPI and uvicorn.
+* **Standalone Binary:** whether `make release` also builds a single-file Linux binary with Nuitka, which runs without Python installed. Off by default.
 
 `--trust` lets the template run `git` and `uv lock`. Without uv installed, run `uv lock` in the dev container afterwards and commit `uv.lock`.
 
@@ -55,9 +56,9 @@ Updating to 4.0.0 removes `VERSION`; the project's existing tags carry on as bef
   * `make build` installs the locked dependencies and byte-compiles the package.
   * `make format` formats the sources with ruff; `make format-dry-run` fails if any need it.
   * `make test` runs the tests with pytest.
-  * `make release` builds a wheel and an sdist into `dist/`.
+  * `make release` builds a wheel and an sdist into `dist/`, and, with the standalone binary, a Linux binary built by Nuitka.
 * A package version taken from the release tags by setuptools-scm, so there is nothing to bump.
-* A dev container with Python, uv and make.
+* A dev container with Python, uv and make, plus gcc and patchelf for Nuitka with the standalone binary.
 * The shared CI from [template-github-ci](https://github.com/karshosphere/template-github-ci): it runs the four make targets in the dev container, works out each release's version from the commit messages, and publishes a GitHub release on each merge to main. It comes with an `actionlint.yaml` that lets the workflow lint cleanly.
 * A `renovate.json` using the shared Renovate settings. The project owns it; updates never overwrite it.
 
